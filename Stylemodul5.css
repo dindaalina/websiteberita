@@ -1,0 +1,81 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    min-height: 100vh; 
+
+    
+    display: flex;  /* untuk menyusun header, main, dan footer secara vertikal */
+    flex-direction: column; 
+}
+
+/* memberikan style pada header */
+header {
+    background-color: #4A90E2; 
+    color: white; 
+    padding: 20px; 
+    text-align: center;
+
+    position: fixed; /* membuat header selalu terlihat diatas */
+    top: 0; /* untuk menempatkannya di pojok kiri atas */
+    left: 0; 
+    width: 100%; /* agar header tetap memenuhi lebar layar */
+    box-sizing: border-box; /* agar padding tidak merusak lebar 100% */
+}
+/* memberikan style dasar pada main */
+main {
+    
+    padding: 20px;
+    background-color: #f9f9f9;
+    margin-top: 150px; 
+    flex: 1;
+    overflow: auto; 
+}
+/* memberikan style dasar pada footer */
+footer {
+    background-color: #333; 
+    color: white; 
+    padding: 15px; 
+    text-align: center;
+}
+
+nav {
+    /* menggunakan flexbox untuk elemen didalam <nav> yaitu link <a> */
+    display: flex; 
+    justify-content: center; /* mengatur link berada ditengah horizontal*/
+    background-color: #357ABD;
+    padding: 10px 0;
+}
+
+nav a { /* styling tambahan untuk link agar terlihat */
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background-color: #2a6496;
+}
+
+main img {
+    float: left; /* membuat gambar mengambang ke kiri */ 
+    margin-right: 20px; /* agar ada jarak antara gambar dan teks. */
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+@media (max-width: 700px) { 
+    
+    nav {
+        flex-direction: column; /* mengubah susunan link navigasi di header menjadi vertikal */
+    }
+
+    main {
+        margin-top: 250px; /* menyesuaikan margin-top untuk <main> di mobile */
+    }
+
+    footer { /* mengubah warna latar belakang footer menjadi 'lightgray' hanya saat di mobile */
+        background-color: lightgray; 
+        color: #333; /* warna teks diganti agar terbaca */
+    }
+}
